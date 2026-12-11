@@ -57,8 +57,9 @@ El código sigue una **arquitectura por capas** (estilo Clean Architecture):
 | `src/presentation/` | Dashboard en Streamlit |
 | `src/orchestration/` | Extracción masiva y menú CLI |
 
-**Privacidad:** los datos (`data/`) no se versionan. Hay un módulo de seudonimización (SHA-256) en
-`src/core/security/`, pero todavía no está conectado al pipeline: es la próxima tarea pendiente.
+**Privacidad:** los datos (`data/`) no se versionan, y los nombres de quienes escriben las reseñas
+se seudonimizan con SHA-256 en el momento de la extracción (scraper y validador del contrato
+Pydantic), antes de llegar al lakehouse.
 
 ## Stack
 
