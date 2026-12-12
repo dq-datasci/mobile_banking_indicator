@@ -12,8 +12,7 @@ class BaseScraper(abc.ABC):
     def __init__(self):
         self.logger = AuditLogger()
         self.logger.info(
-            self.__class__.__name__, 
-            f"Inicializando scraper: {self.__class__.__name__}"
+            self.__class__.__name__, f"Inicializando scraper: {self.__class__.__name__}"
         )
 
     @abc.abstractmethod

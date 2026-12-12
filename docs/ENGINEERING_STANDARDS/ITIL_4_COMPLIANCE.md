@@ -4,7 +4,7 @@ Este documento condensa los conceptos clave, dimensiones, principios guía y pr�
 
 ## 1. El Sistema de Valor del Servicio (SVS)
 
-En OmniVoC operamos bajo el SVS de ITIL 4, el cual describe cómo los componentes y actividades de la organización trabajan conjuntamente para facilitar la creación de valor. 
+En OmniVoC operamos bajo el SVS de ITIL 4, el cual describe cómo los componentes y actividades de la organización trabajan conjuntamente para facilitar la creación de valor.
 
 El núcleo del SVS es la **Cadena de Valor del Servicio**, que consta de seis actividades iterativas (Planear, Mejorar, Involucrar, Diseño y transición, Obtener/construir, Entregar y soportar). No operamos en cascada, sino que orquestamos estas actividades a través de nuestros pipelines CI/CD y automatizaciones.
 

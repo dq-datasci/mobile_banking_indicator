@@ -1,8 +1,8 @@
 ============================================================
-       ECONOMETRIC LOGIT MODEL SUMMARY (CHURN RISK)       
+       ECONOMETRIC LOGIT MODEL SUMMARY (CHURN RISK)
 ============================================================
 
-                           Logit Regression Results                           
+                           Logit Regression Results
 ==============================================================================
 Dep. Variable:          is_churn_risk   No. Observations:                47836
 Model:                          Logit   Df Residuals:                    47827
@@ -26,7 +26,7 @@ appVersion_UNKNOWN          -1.4552      0.090    -16.081      0.000      -1.633
 ============================================================================================
 
 ============================================================
-       MACHINE LEARNING EVALUATION (SCIKIT-LEARN)         
+       MACHINE LEARNING EVALUATION (SCIKIT-LEARN)
 ============================================================
 
 ROC-AUC Score: 0.7918
@@ -44,4 +44,3 @@ Classification Report:
     accuracy                           0.71     11959
    macro avg       0.72      0.69      0.69     11959
 weighted avg       0.72      0.71      0.70     11959
-

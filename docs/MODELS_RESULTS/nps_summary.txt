@@ -1,5 +1,5 @@
 ============================================================
-               REPORTE ECONOMÉTRICO DE NPS                
+               REPORTE ECONOMÉTRICO DE NPS
 ============================================================
 
                       bank_name  total_reviews  promoters  passives  detractors  nps_score

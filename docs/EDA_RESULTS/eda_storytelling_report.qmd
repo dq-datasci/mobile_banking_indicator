@@ -12,7 +12,7 @@ format:
 
 # Introducción: Escuchando la Voz del Cliente
 
-En la era digital, la tienda de aplicaciones es la nueva sucursal bancaria. Con el objetivo de comprender profundamente las dolencias y satisfacciones de los usuarios financieros en Bolivia, nuestro motor de datos (OmniVoC) ha procesado y analizado meticulosamente **59,795 reseñas verificadas** provenientes de 8 bancos líderes. 
+En la era digital, la tienda de aplicaciones es la nueva sucursal bancaria. Con el objetivo de comprender profundamente las dolencias y satisfacciones de los usuarios financieros en Bolivia, nuestro motor de datos (OmniVoC) ha procesado y analizado meticulosamente **59,795 reseñas verificadas** provenientes de 8 bancos líderes.
 
 Este reporte explora las narrativas ocultas detrás de los números, revelando no solo cómo califican los usuarios a sus bancos, sino *por qué* lo hacen.
 

@@ -41,12 +41,14 @@ class AuditLogger:
     def attach(self, observer) -> None:
         if observer not in self._observers:
             self._observers.append(observer)
-            
+
     def detach(self, observer) -> None:
         if observer in self._observers:
             self._observers.remove(observer)
-            
-    def _notify_observers(self, level: str, module: str, message: str, **kwargs) -> None:
+
+    def _notify_observers(
+        self, level: str, module: str, message: str, **kwargs
+    ) -> None:
         for observer in self._observers:
             observer.update(level, module, message, **kwargs)
 
@@ -75,7 +77,13 @@ class AuditLogger:
         else:
             self.logger.info(log_json)
 
-        self._notify_observers(level, module, message, contains_pii=contains_pii, is_security_event=is_security_event)
+        self._notify_observers(
+            level,
+            module,
+            message,
+            contains_pii=contains_pii,
+            is_security_event=is_security_event,
+        )
 
     def info(self, module: str, message: str, **kwargs):
         self.log("INFO", module, message, **kwargs)
