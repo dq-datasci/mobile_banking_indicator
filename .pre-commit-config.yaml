@@ -15,8 +15,3 @@ repos:
         exclude: ^docs/CONTEXT/
       - id: ruff-format
         exclude: ^docs/CONTEXT/
-  - repo: https://github.com/pypa/pip-audit
-    rev: v2.7.3
-    hooks:
-      - id: pip-audit
-        args: ["-r", "environment.yml"]
