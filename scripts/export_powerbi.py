@@ -19,7 +19,9 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     fact = DeltaTable(GOLD / "Fact_Reviews").to_pandas()
     dim_app = DeltaTable(GOLD / "Dim_App").to_pandas()
-    dim_app = dim_app[dim_app["is_current"]][["app_sk", "app_id", "app_name", "bank_name"]]
+    dim_app = dim_app[dim_app["is_current"]][
+        ["app_sk", "app_id", "app_name", "bank_name"]
+    ]
     for col in ("app_name", "bank_name"):
         dim_app[col] = dim_app[col].str.replace("_", " ")
 
@@ -31,7 +33,9 @@ def main() -> None:
             "date_key": fecha.dt.strftime("%Y%m%d").astype(int),
             "rating": fact["rating"],
             # Misma regla que src/core/models/nps_calculator.py: 5 promotor, 3-4 pasivo, 1-2 detractor.
-            "nps_group": pd.cut(fact["rating"], [0, 2, 4, 5], labels=["Detractor", "Pasivo", "Promotor"]),
+            "nps_group": pd.cut(
+                fact["rating"], [0, 2, 4, 5], labels=["Detractor", "Pasivo", "Promotor"]
+            ),
             "is_churn_risk": fact["is_churn_risk"],
             "has_bank_reply": fact["has_bank_reply"],
             "content_length": fact["content_length"],
@@ -39,7 +43,9 @@ def main() -> None:
             "app_version": fact["appVersion"],
         }
     )
-    dias = pd.date_range(fecha.min().normalize(), fecha.max().normalize(), freq="D").tz_localize(None)
+    dias = pd.date_range(
+        fecha.min().normalize(), fecha.max().normalize(), freq="D"
+    ).tz_localize(None)
     dim_date = pd.DataFrame(
         {
             "date_key": dias.strftime("%Y%m%d").astype(int),
@@ -53,7 +59,9 @@ def main() -> None:
     fact.to_csv(OUT / "fact_reviews.csv", index=False)
     dim_app.to_csv(OUT / "dim_app.csv", index=False)
     dim_date.to_csv(OUT / "dim_date.csv", index=False)
-    print(f"fact_reviews: {len(fact):,} filas · dim_app: {len(dim_app)} · dim_date: {len(dim_date):,}")
+    print(
+        f"fact_reviews: {len(fact):,} filas · dim_app: {len(dim_app)} · dim_date: {len(dim_date):,}"
+    )
 
 
 if __name__ == "__main__":
