@@ -1,9 +1,11 @@
 from typing import List, Protocol
 from datetime import datetime
 
+
 class IncidentObserver(Protocol):
     def update(self, level: str, module: str, message: str, **kwargs) -> None:
         pass
+
 
 class IncidentManager(IncidentObserver):
     """
@@ -23,7 +25,9 @@ class IncidentManager(IncidentObserver):
         if level.upper() in self._alert_thresholds:
             self._trigger_swarming(level, module, message, **kwargs)
 
-    def _trigger_swarming(self, level: str, module: str, message: str, **kwargs) -> None:
+    def _trigger_swarming(
+        self, level: str, module: str, message: str, **kwargs
+    ) -> None:
         """
         Simula el envío de una alerta crítica al equipo DevOps (Mesa de Servicios)
         para iniciar el protocolo de Swarming.
@@ -34,16 +38,18 @@ class IncidentManager(IncidentObserver):
             "module": module,
             "message": message,
             "action": "INITIATE_SWARMING",
-            "metadata": kwargs
+            "metadata": kwargs,
         }
         self.incident_history.append(incident_data)
-        
+
         # Aquí se conectaría con Slack, PagerDuty, o Email real.
         # Por ahora lo imprimimos como alerta en consola.
-        print(f"\n[🚨 ALERTA DE MESA DE SERVICIOS - SWARMING ACTIVADO] \n"
-              f"Nivel: {level.upper()} | Módulo: {module}\n"
-              f"Detalle: {message}\n"
-              f"--------------------------------------------------\n")
+        print(
+            f"\n[🚨 ALERTA DE MESA DE SERVICIOS - SWARMING ACTIVADO] \n"
+            f"Nivel: {level.upper()} | Módulo: {module}\n"
+            f"Detalle: {message}\n"
+            f"--------------------------------------------------\n"
+        )
 
     def get_recent_incidents(self) -> List[dict]:
         return self.incident_history

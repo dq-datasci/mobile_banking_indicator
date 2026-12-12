@@ -94,3 +94,8 @@ El manual interno del equipo (GitFlow y trabajo con agentes de IA) está en
 > Los datos provienen de reseñas públicas. Este proyecto no está afiliado a ninguna de las
 > entidades analizadas; los indicadores son aproximaciones a partir de calificaciones, no
 > encuestas oficiales.
+
+## Licencia
+
+El código está bajo licencia [MIT](LICENSE). No cubre los materiales de terceros de
+`docs/CONTEXT/` (lecturas y notebooks de referencia), que pertenecen a sus autores.

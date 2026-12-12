@@ -22,7 +22,7 @@ El dataset analizado contiene **59,795 reseñas verificadas** correspondientes a
 
 ### Análisis de Calidad y Faltantes (Missing Values)
 *   **Contenido de reseña (`content`):** 0% nulos. La limpieza en Silver fue exitosa.
-*   **Respuestas del banco (`replyContent`):** 68.5% nulos. 
+*   **Respuestas del banco (`replyContent`):** 68.5% nulos.
 
 > [!TIP]
 > Solo el 31.5% de los clientes reciben atención al cliente o respuesta tras dejar una queja en las tiendas de aplicaciones. Esta "ausencia de respuesta" es un driver comprobado de abandono.

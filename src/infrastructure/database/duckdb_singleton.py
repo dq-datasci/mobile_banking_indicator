@@ -1,8 +1,11 @@
+import re
 import duckdb
 import pandas as pd
 import threading
 from pathlib import Path
 from src.core.interfaces.database_interface import IDatabase
+
+_IDENTIFICADOR = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 
 
 class DuckDBConnection(IDatabase):
@@ -30,7 +33,9 @@ class DuckDBConnection(IDatabase):
             Path(self._db_path).parent.mkdir(parents=True, exist_ok=True)
             self._conn = duckdb.connect(self._db_path)
 
-    def save_dataframe(self, df: pd.DataFrame, table_name: str, force_bronze_write: bool = False) -> None:
+    def save_dataframe(
+        self, df: pd.DataFrame, table_name: str, force_bronze_write: bool = False
+    ) -> None:
         """
         Saves a pandas DataFrame to the specified table in DuckDB.
         Appends the data to the existing table or creates it if it doesn't exist.
@@ -41,16 +46,20 @@ class DuckDBConnection(IDatabase):
                 f"Intento de modificar la tabla '{table_name}' en la Capa Bronze sin permisos explícitos."
             )
 
+        # El nombre de tabla va dentro del SQL: se exige un identificador simple (evita inyección SQL).
+        if not _IDENTIFICADOR.fullmatch(table_name):
+            raise ValueError(f"Nombre de tabla no válido: {table_name!r}")
+
         if self._conn is None:
             self.connect()
         # Register dataframe as a virtual table in DuckDB
         self._conn.register("temp_df", df)
         # Create table if it does not exist based on the structure of the dataframe
         self._conn.execute(
-            f"CREATE TABLE IF NOT EXISTS {table_name} AS SELECT * FROM temp_df WHERE 1=0"
+            f"CREATE TABLE IF NOT EXISTS {table_name} AS SELECT * FROM temp_df WHERE 1=0"  # nosec B608 (identificador validado arriba)
         )
         # Insert data
-        self._conn.execute(f"INSERT INTO {table_name} SELECT * FROM temp_df")
+        self._conn.execute(f"INSERT INTO {table_name} SELECT * FROM temp_df")  # nosec B608 (identificador validado arriba)
         # Unregister virtual table
         self._conn.unregister("temp_df")
 

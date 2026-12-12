@@ -4,7 +4,7 @@
 Este documento consolida la fundamentación de Stock y Watson para respaldar nuestro modelado longitudinal y longitudinal causal, particularmente para el cálculo del NPS temporal.
 
 ## 1. Regresión con Datos de Panel (Panel Data)
-La banca móvil cambia a través del tiempo con cada actualización de software, y las reseñas de las tiendas de aplicaciones se comportan como datos agrupados (entidades a lo largo del tiempo). 
+La banca móvil cambia a través del tiempo con cada actualización de software, y las reseñas de las tiendas de aplicaciones se comportan como datos agrupados (entidades a lo largo del tiempo).
 
 ### Aplicación al Net Promoter Score (NPS) Longitudinal
 En lugar de tomar un promedio estático, el modelo considerará "Entidades" (los diferentes Bancos: BNB, BCP, BancoSol) observados en "Tiempos" diferentes (meses o años de actualización de la App).

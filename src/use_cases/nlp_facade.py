@@ -3,11 +3,13 @@ from transformers import pipeline
 
 logger = logging.getLogger("NLPFacade")
 
+
 class NLPFacade:
     """
     Facade para inferencia NLP (Clasificación de Sentimiento y Tópicos).
     Aplica el patrón Facade para ocultar la complejidad de la librería transformers.
     """
+
     def __init__(self, model_name: str = "finiteautomata/beto-sentiment-analysis"):
         logger.info(f"Inicializando NLPFacade con el modelo: {model_name}")
         try:
@@ -21,15 +23,15 @@ class NLPFacade:
         Devuelve 'Positivo', 'Neutral' o 'Negativo'.
         """
         if not self.sentiment_pipeline or not isinstance(text, str) or not text.strip():
-            return "Neutral" # Fallback
-            
+            return "Neutral"  # Fallback
+
         try:
             # HuggingFace pipeline corta textos largos
             result = self.sentiment_pipeline(text[:512])[0]
-            label = result['label']
-            if label == 'POS':
+            label = result["label"]
+            if label == "POS":
                 return "Positivo"
-            elif label == 'NEG':
+            elif label == "NEG":
                 return "Negativo"
             else:
                 return "Neutral"

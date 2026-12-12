@@ -4,7 +4,7 @@ A partir del Sprint 1 (Extracción de Datos), se ha tomado la decisión de **sus
 
 ## Motivos de la Suspensión
 
-1. **Depreciación de la API Pública de Apple:** 
+1. **Depreciación de la API Pública de Apple:**
    El feed RSS tradicional de iTunes que se utilizaba para extraer reseñas (`https://itunes.apple.com/.../rss/customerreviews/.../json`) ha sido deshabilitado por Apple y ahora devuelve 0 resultados globalmente para cualquier aplicación.
 
 2. **Bloqueo a Librerías Tradicionales:**

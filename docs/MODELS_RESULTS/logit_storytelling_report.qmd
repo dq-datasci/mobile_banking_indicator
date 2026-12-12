@@ -20,7 +20,7 @@ Los resultados no solo destruyen algunos mitos corporativos, sino que apuntan di
 
 # Descubrimiento 1: El Grito Auxilio (Longitud del Mensaje)
 
-El hallazgo más contundente de nuestro modelo es lo que llamamos el "Grito de Auxilio". 
+El hallazgo más contundente de nuestro modelo es lo que llamamos el "Grito de Auxilio".
 
 Descubrimos que **el volumen de palabras que escribe un usuario es el predictor número uno de su probabilidad de fuga**. Los clientes felices escriben frases cortas y concisas como *"Excelente app"*. Por el contrario, los clientes que están a punto de abandonar el banco redactan testamentos detallando cronológicamente su frustración, los errores de la app y la falta de respuesta.
 
@@ -30,15 +30,15 @@ Descubrimos que **el volumen de palabras que escribe un usuario es el predictor 
 
 A menudo las instituciones debaten si vale la pena invertir recursos humanos en contestar reseñas públicas. La matemática nos ha dado la respuesta definitiva: **SÍ.**
 
-El modelo confirmó, con una precisión estadística irrefutable, que **el simple acto de que el banco responda públicamente a una reseña disminuye drásticamente la probabilidad de que ese cliente consolide su frustración**. 
+El modelo confirmó, con una precisión estadística irrefutable, que **el simple acto de que el banco responda públicamente a una reseña disminuye drásticamente la probabilidad de que ese cliente consolide su frustración**.
 
 Incluso si la respuesta no soluciona el problema de raíz de manera mágica, la sensación de ser "escuchado" por la institución amortigua el golpe emocional. La intervención humana actúa como un escudo protector contra la fuga de capitales.
 
 # Descubrimiento 3: Desmintiendo Mitos Nocturnos
 
-Una hipótesis interna sugería que los fallos nocturnos o las transferencias caídas en la madrugada eran los principales culpables de la fuga de clientes. 
+Una hipótesis interna sugería que los fallos nocturnos o las transferencias caídas en la madrugada eran los principales culpables de la fuga de clientes.
 
-El modelo econométrico **desmintió categóricamente este mito**. Analizando el impacto matemático de la hora del día en la que ocurren las quejas, descubrimos que su peso es estadísticamente nulo. A la gente no le importa si la aplicación falla a las 3:00 a.m. o a las 3:00 p.m.; el nivel de frustración y el riesgo de fuga es exactamente el mismo a cualquier hora. 
+El modelo econométrico **desmintió categóricamente este mito**. Analizando el impacto matemático de la hora del día en la que ocurren las quejas, descubrimos que su peso es estadísticamente nulo. A la gente no le importa si la aplicación falla a las 3:00 a.m. o a las 3:00 p.m.; el nivel de frustración y el riesgo de fuga es exactamente el mismo a cualquier hora.
 
 Esto nos indica que los esfuerzos de soporte no deben concentrarse obsesivamente en un horario específico, sino que deben estar preparados para responder con agilidad 24/7.
 

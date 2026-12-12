@@ -12,7 +12,7 @@ format:
 
 # Introducción: El Verdadero Costo de la Experiencia
 
-El Net Promoter Score (NPS) es la métrica reina para medir la lealtad de los clientes. Responde a una única pregunta crucial: *¿Recomendarías este banco a un amigo o familiar?* 
+El Net Promoter Score (NPS) es la métrica reina para medir la lealtad de los clientes. Responde a una única pregunta crucial: *¿Recomendarías este banco a un amigo o familiar?*
 
 Basándonos en las metodologías globales, hemos clasificado nuestras casi 60,000 calificaciones de la siguiente forma:
 - **Promotores (5 estrellas):** Clientes leales que seguirán comprando y refiriendo a otros.
@@ -32,7 +32,7 @@ El procesamiento de nuestra capa *Gold* sobre toda la banca móvil analizada rev
 
 # Impacto Directo al Negocio (ROI)
 
-Tener un NPS profundamente negativo no es solo un problema de Relaciones Públicas; es un agujero financiero. 
+Tener un NPS profundamente negativo no es solo un problema de Relaciones Públicas; es un agujero financiero.
 - **Costo de Adquisición (CAC):** Los detractores elevan nuestro CAC porque difunden malas referencias boca a boca (y reviews públicas de 1 estrella), obligándonos a gastar más en marketing para convencer a nuevos usuarios.
 - **Costo de Soporte:** Los detractores llenan las líneas telefónicas y colapsan la mesa de ayuda con reclamos y fricciones sistémicas.
 

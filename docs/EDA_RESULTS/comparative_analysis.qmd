@@ -32,7 +32,7 @@ except Exception as e:
 
 ## 2. Modelado Visual del Comportamiento (R)
 
-Ahora transicionamos al motor R para graficar las proporciones de las principales entidades usando `ggplot2`. 
+Ahora transicionamos al motor R para graficar las proporciones de las principales entidades usando `ggplot2`.
 Como extrajimos los CSV ligeros desde la capa Silver (previniendo OOM), R solo necesita renderizar:
 
 ```{r}

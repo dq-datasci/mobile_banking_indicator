@@ -15,7 +15,7 @@ class PlayStoreScraper(BaseScraper):
     def _hash_username(self, username: str) -> str:
         if not username:
             return "Anonymous"
-        return hashlib.sha256(username.encode('utf-8')).hexdigest()
+        return hashlib.sha256(username.encode("utf-8")).hexdigest()
 
     def extract_reviews(
         self, app_id: str, max_reviews: int = 100
@@ -25,7 +25,9 @@ class PlayStoreScraper(BaseScraper):
         retries = 3
         backoff_factor = 2
 
-        self.logger.info(self.__class__.__name__, f"Iniciando extracción Play Store para {app_id}")
+        self.logger.info(
+            self.__class__.__name__, f"Iniciando extracción Play Store para {app_id}"
+        )
 
         while len(all_reviews) < max_reviews:
             try:
@@ -39,11 +41,14 @@ class PlayStoreScraper(BaseScraper):
                     count=count,
                     continuation_token=continuation_token,
                 )
-                
+
                 if not result:
-                    self.logger.info(self.__class__.__name__, f"No se encontraron más reseñas para {app_id}.")
+                    self.logger.info(
+                        self.__class__.__name__,
+                        f"No se encontraron más reseñas para {app_id}.",
+                    )
                     break
-                    
+
                 all_reviews.extend(result)
 
                 if not continuation_token:
@@ -52,20 +57,28 @@ class PlayStoreScraper(BaseScraper):
                 time.sleep(1)  # delay básico para evitar ban
 
             except Exception as e:
-                self.logger.error(self.__class__.__name__, f"Error extrayendo de Play Store: {e}")
+                self.logger.error(
+                    self.__class__.__name__, f"Error extrayendo de Play Store: {e}"
+                )
                 if retries > 0:
                     wait_time = backoff_factor ** (4 - retries)
-                    self.logger.info(self.__class__.__name__, f"Reintentando en {wait_time} segundos...")
+                    self.logger.info(
+                        self.__class__.__name__,
+                        f"Reintentando en {wait_time} segundos...",
+                    )
                     time.sleep(wait_time)
                     retries -= 1
                 else:
-                    self.logger.error(self.__class__.__name__, "Se acabaron los reintentos para Play Store.")
+                    self.logger.error(
+                        self.__class__.__name__,
+                        "Se acabaron los reintentos para Play Store.",
+                    )
                     break
 
         # Garantizar Idempotencia y Hashear Usernames por Privacidad
         unique_reviews = {r["reviewId"]: r for r in all_reviews}.values()
         unique_list = list(unique_reviews)[:max_reviews]
-        
+
         for rev in unique_list:
             if "userName" in rev and rev["userName"]:
                 rev["userName"] = self._hash_username(rev["userName"])
