@@ -74,3 +74,18 @@ def test_mlflow_logging(tmp_path, monkeypatch):
         assert len(best) == 1 and "metrics.holdout_AUC" in runs.columns
     finally:
         mlflow.set_tracking_uri(None)
+
+
+def test_default_tracking_uses_sqlite_not_file_store(tmp_path, monkeypatch):
+    mlflow = pytest.importorskip("mlflow")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("MLFLOW_TRACKING_URI", raising=False)
+    mlflow.set_tracking_uri(None)
+    try:
+        AutoMLFacade(
+            experiment_name="default_store", folds=3
+        ).train_and_compare_baselines(_data(), target="is_churn_risk")
+        assert mlflow.get_tracking_uri().startswith("sqlite:")
+        assert (tmp_path / "mlflow.db").exists()
+    finally:
+        mlflow.set_tracking_uri(None)

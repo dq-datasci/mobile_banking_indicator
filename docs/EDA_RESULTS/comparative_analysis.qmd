@@ -42,7 +42,7 @@ Como extrajimos los CSV ligeros desde la capa Silver (previniendo OOM), R solo n
 #| fig-cap: "Distribución de Reseñas Bancarias (Capa Silver)"
 
 if (!requireNamespace("ggplot2", quietly = TRUE)) {
-  install.packages("ggplot2", repos = "http://cran.us.r-project.org")
+  install.packages("ggplot2", repos = "https://cloud.r-project.org")
 }
 library(ggplot2)
 

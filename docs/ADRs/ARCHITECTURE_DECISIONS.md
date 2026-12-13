@@ -110,3 +110,16 @@ Este documento registra todas las decisiones tecnológicas y de diseño importan
     *   Los archivos cambian de nombre: `automl_metrics.csv`, `automl_holdout.json` y `best_churn_model.joblib`.
     *   El simulador del dashboard usa `predict_proba`.
     *   El desbloqueo de dependencias se completa en la migración a Python 3.11 (#56, lotes 2–6).
+
+## ADR 022: Python 3.11 y entorno sin vulnerabilidades conocidas (2026-12-13)
+*   **Contexto:** El issue #56 reportó 42 paquetes con vulnerabilidades. El lote 1 (PR #61) corrigió lo que admitía Python 3.10. El resto exigía Python 3.11 (pillow 13, tornado 6.6, pyarrow ≥ 23) o salir de PyCaret (ADR 021).
+*   **Decisión:**
+    *   Pasar a Python 3.11 con pyspark 3.5.10 instalado por pip (Scala 2.12, compatible con `delta-spark_2.12:3.1.0`) y OpenJDK 17 por conda.
+    *   Actualizar MLflow a 3.x con tracking local en SQLite (`mlflow.db`), porque MLflow 3 ya no acepta `./mlruns` por defecto.
+    *   Reescribir `environment.yml` con solo los paquetes de primer nivel. Se declaran también los que antes solo estaban en el entorno local: rmarkdown, reticulate, ggplot2 e ipykernel para Quarto.
+    *   Fijar `numpy<2` porque pyspark 3.5 no lo admite, y `pyarrow==24.0.0` porque la 26 exige numpy 2 sin declararlo y streamlit excluye la 25.
+*   **Consecuencias:**
+    *   pip-audit da 0 vulnerabilidades y el paso pasa a ser bloqueante en el CI.
+    *   Los resultados del logit, el NPS, Markov y colas no cambian.
+    *   En el AutoML solo varía AdaBoost, porque scikit-learn 1.9 cambió su algoritmo por defecto; el mejor modelo sigue siendo Gradient Boosting.
+    *   Los runs antiguos de `./mlruns` se pueden migrar con `mlflow migrate-filestore` si hacen falta.

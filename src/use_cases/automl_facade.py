@@ -46,6 +46,7 @@ from src.core.interfaces.automl_interface import IAutoML
 from src.core.security.audit_logger import AuditLogger
 
 SEED = 42
+LOCAL_TRACKING_URI = "sqlite:///mlflow.db"  # ADR 019: local tracking for the MVP
 
 # Same columns PyCaret's compare_models() produced, so reports and dashboard keep working.
 SCORING = {
@@ -194,6 +195,10 @@ class AutoMLFacade(IAutoML):
     ) -> None:
         import mlflow
 
+        # MLflow 3 rejects the old ./mlruns file store by default. Without an explicit tracking URI
+        # (MLFLOW_TRACKING_URI or mlflow.set_tracking_uri), log to a local SQLite database instead.
+        if mlflow.get_tracking_uri().startswith("file:"):
+            mlflow.set_tracking_uri(LOCAL_TRACKING_URI)
         mlflow.set_experiment(self.experiment_name)
         common = {
             "folds": self.folds,

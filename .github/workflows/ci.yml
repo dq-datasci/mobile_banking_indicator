@@ -39,12 +39,11 @@ jobs:
         shell: bash -el {0}
         run: pip install bandit && bandit -r src/
 
-      # Informativo: el entorno tiene dependencias con CVE conocidos cuya actualización
-      # se sigue en un issue aparte. El reporte queda como artefacto del workflow.
-      - name: Check for vulnerable dependencies (pip-audit, report only)
+      # Bloqueante desde el cierre de #56: el entorno queda sin vulnerabilidades conocidas.
+      # El reporte se guarda igual como artefacto del workflow.
+      - name: Check for vulnerable dependencies (pip-audit)
         shell: bash -el {0}
-        continue-on-error: true
-        run: pip install pip-audit && pip-audit -s osv -f markdown -o pip-audit-report.md
+        run: pip-audit -s osv -f markdown -o pip-audit-report.md
 
       - name: Upload pip-audit report
         if: always()
