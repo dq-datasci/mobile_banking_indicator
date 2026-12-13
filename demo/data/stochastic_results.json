@@ -3,36 +3,63 @@
         "markov_chains": {
             "transition_matrix": {
                 "Satisfecho": {
-                    "Satisfecho": 0.8,
-                    "Neutro": 0.15,
-                    "Queja": 0.05
+                    "Satisfecho": 0.6809,
+                    "Neutro": 0.0754,
+                    "Queja": 0.2437
                 },
                 "Neutro": {
-                    "Satisfecho": 0.2,
-                    "Neutro": 0.6,
-                    "Queja": 0.2
+                    "Satisfecho": 0.2716,
+                    "Neutro": 0.3139,
+                    "Queja": 0.4145
                 },
                 "Queja": {
-                    "Satisfecho": 0.05,
-                    "Neutro": 0.25,
-                    "Queja": 0.7
+                    "Satisfecho": 0.2073,
+                    "Neutro": 0.1168,
+                    "Queja": 0.6759
                 }
             },
             "stationary_probabilities": {
+                "Satisfecho": 0.409,
+                "Neutro": 0.124383,
+                "Queja": 0.466616
+            },
+            "current_distribution": {
                 "Satisfecho": 0.432661593778744,
                 "Neutro": 0.1172840538506564,
                 "Queja": 0.45005435237059954
+            },
+            "metodo": {
+                "usuarios_con_mas_de_una_resena": 3412,
+                "transiciones": 4427,
+                "hashes_excluidos": 1,
+                "resenas_excluidas": 5554,
+                "transiciones_por_estado": {
+                    "Satisfecho": 1617,
+                    "Neutro": 567,
+                    "Queja": 2243
+                },
+                "fuente": "estimada"
             }
         },
         "queuing_theory": {
-            "lambda_arrivals_per_hour": 83.05,
-            "mu_service_per_hour": 91.35,
-            "rho_saturation_prob": 0.91,
-            "w_expected_wait_hours": 0.12,
-            "lq_queue_length": 9.09
+            "lambda_arrivals_per_hour": 0.4194,
+            "mu_service_per_hour": 2.0,
+            "rho_saturation_prob": 0.2097,
+            "saturado": false,
+            "w_expected_wait_hours": 0.6327,
+            "lq_queue_length": 0.0557,
+            "contexto": {
+                "ventana_dias": 30,
+                "mu_es_parametro": true,
+                "lambda_fuente": "quejas (rating 1-2) en la ventana",
+                "ventana_inicio": "2026-05-13T01:47:05+00:00",
+                "ventana_fin": "2026-06-12T01:47:05+00:00",
+                "quejas_en_ventana": 302,
+                "proporcion_quejas_respondidas": 0.1026
+            }
         }
     },
-    "Banco_Econ\u00f3mico": {
+    "Banco_Económico": {
         "markov_chains": {
             "transition_matrix": {
                 "Satisfecho": {
@@ -52,17 +79,45 @@
                 }
             },
             "stationary_probabilities": {
+                "Satisfecho": 0.394366,
+                "Neutro": 0.323944,
+                "Queja": 0.28169
+            },
+            "current_distribution": {
                 "Satisfecho": 0.7295522388059702,
                 "Neutro": 0.09731343283582089,
                 "Queja": 0.17313432835820897
+            },
+            "metodo": {
+                "usuarios_con_mas_de_una_resena": 6,
+                "transiciones": 6,
+                "hashes_excluidos": 1,
+                "resenas_excluidas": 57,
+                "transiciones_por_estado": {
+                    "Satisfecho": 5,
+                    "Neutro": 1,
+                    "Queja": 0
+                },
+                "fuente": "escenario",
+                "motivo": "alguna fila tiene menos de 30 transiciones"
             }
         },
         "queuing_theory": {
-            "lambda_arrivals_per_hour": 2.33,
-            "mu_service_per_hour": 2.56,
-            "rho_saturation_prob": 0.91,
-            "w_expected_wait_hours": 4.3,
-            "lq_queue_length": 9.09
+            "lambda_arrivals_per_hour": 0.0056,
+            "mu_service_per_hour": 2.0,
+            "rho_saturation_prob": 0.0028,
+            "saturado": false,
+            "w_expected_wait_hours": 0.5014,
+            "lq_queue_length": 0.0,
+            "contexto": {
+                "ventana_dias": 30,
+                "mu_es_parametro": true,
+                "lambda_fuente": "quejas (rating 1-2) en la ventana",
+                "ventana_inicio": "2026-05-12T20:14:00+00:00",
+                "ventana_fin": "2026-06-11T20:14:00+00:00",
+                "quejas_en_ventana": 4,
+                "proporcion_quejas_respondidas": 0.0
+            }
         }
     },
     "Banco_Ganadero": {
@@ -85,50 +140,105 @@
                 }
             },
             "stationary_probabilities": {
+                "Satisfecho": 0.394366,
+                "Neutro": 0.323944,
+                "Queja": 0.28169
+            },
+            "current_distribution": {
                 "Satisfecho": 0.6629814965669731,
                 "Neutro": 0.08600023274758524,
                 "Queja": 0.25101827068544164
+            },
+            "metodo": {
+                "usuarios_con_mas_de_una_resena": 241,
+                "transiciones": 250,
+                "hashes_excluidos": 1,
+                "resenas_excluidas": 544,
+                "transiciones_por_estado": {
+                    "Satisfecho": 198,
+                    "Neutro": 15,
+                    "Queja": 37
+                },
+                "fuente": "escenario",
+                "motivo": "alguna fila tiene menos de 30 transiciones"
             }
         },
         "queuing_theory": {
-            "lambda_arrivals_per_hour": 11.93,
-            "mu_service_per_hour": 13.13,
-            "rho_saturation_prob": 0.91,
-            "w_expected_wait_hours": 0.84,
-            "lq_queue_length": 9.09
+            "lambda_arrivals_per_hour": 0.0528,
+            "mu_service_per_hour": 2.0,
+            "rho_saturation_prob": 0.0264,
+            "saturado": false,
+            "w_expected_wait_hours": 0.5136,
+            "lq_queue_length": 0.0007,
+            "contexto": {
+                "ventana_dias": 30,
+                "mu_es_parametro": true,
+                "lambda_fuente": "quejas (rating 1-2) en la ventana",
+                "ventana_inicio": "2026-05-13T01:47:05+00:00",
+                "ventana_fin": "2026-06-12T01:47:05+00:00",
+                "quejas_en_ventana": 38,
+                "proporcion_quejas_respondidas": 0.2105
+            }
         }
     },
-    "Banco_de_Cr\u00e9dito_BCP": {
+    "Banco_de_Crédito_BCP": {
         "markov_chains": {
             "transition_matrix": {
                 "Satisfecho": {
-                    "Satisfecho": 0.8,
-                    "Neutro": 0.15,
-                    "Queja": 0.05
+                    "Satisfecho": 0.7831,
+                    "Neutro": 0.0688,
+                    "Queja": 0.1481
                 },
                 "Neutro": {
-                    "Satisfecho": 0.2,
-                    "Neutro": 0.6,
-                    "Queja": 0.2
+                    "Satisfecho": 0.36,
+                    "Neutro": 0.34,
+                    "Queja": 0.3
                 },
                 "Queja": {
-                    "Satisfecho": 0.05,
-                    "Neutro": 0.25,
-                    "Queja": 0.7
+                    "Satisfecho": 0.3116,
+                    "Neutro": 0.1304,
+                    "Queja": 0.558
                 }
             },
             "stationary_probabilities": {
+                "Satisfecho": 0.600417,
+                "Neutro": 0.118186,
+                "Queja": 0.281397
+            },
+            "current_distribution": {
                 "Satisfecho": 0.473171849052282,
                 "Neutro": 0.13668899959915248,
                 "Queja": 0.3901391513485655
+            },
+            "metodo": {
+                "usuarios_con_mas_de_una_resena": 341,
+                "transiciones": 377,
+                "hashes_excluidos": 1,
+                "resenas_excluidas": 1564,
+                "transiciones_por_estado": {
+                    "Satisfecho": 189,
+                    "Neutro": 50,
+                    "Queja": 138
+                },
+                "fuente": "estimada"
             }
         },
         "queuing_theory": {
-            "lambda_arrivals_per_hour": 24.25,
-            "mu_service_per_hour": 26.68,
-            "rho_saturation_prob": 0.91,
-            "w_expected_wait_hours": 0.41,
-            "lq_queue_length": 9.09
+            "lambda_arrivals_per_hour": 0.1333,
+            "mu_service_per_hour": 2.0,
+            "rho_saturation_prob": 0.0667,
+            "saturado": false,
+            "w_expected_wait_hours": 0.5357,
+            "lq_queue_length": 0.0048,
+            "contexto": {
+                "ventana_dias": 30,
+                "mu_es_parametro": true,
+                "lambda_fuente": "quejas (rating 1-2) en la ventana",
+                "ventana_inicio": "2026-05-13T00:06:27+00:00",
+                "ventana_fin": "2026-06-12T00:06:27+00:00",
+                "quejas_en_ventana": 96,
+                "proporcion_quejas_respondidas": 0.1771
+            }
         }
     },
     "Banco_Nacional_de_Bolivia_BNB": {
@@ -151,17 +261,45 @@
                 }
             },
             "stationary_probabilities": {
+                "Satisfecho": 0.394366,
+                "Neutro": 0.323944,
+                "Queja": 0.28169
+            },
+            "current_distribution": {
                 "Satisfecho": 0.42703709007589863,
                 "Neutro": 0.13547186023199198,
                 "Queja": 0.4374910496921094
+            },
+            "metodo": {
+                "usuarios_con_mas_de_una_resena": 36,
+                "transiciones": 38,
+                "hashes_excluidos": 1,
+                "resenas_excluidas": 1675,
+                "transiciones_por_estado": {
+                    "Satisfecho": 15,
+                    "Neutro": 6,
+                    "Queja": 17
+                },
+                "fuente": "escenario",
+                "motivo": "alguna fila tiene menos de 30 transiciones"
             }
         },
         "queuing_theory": {
-            "lambda_arrivals_per_hour": 9.7,
-            "mu_service_per_hour": 10.67,
-            "rho_saturation_prob": 0.91,
-            "w_expected_wait_hours": 1.03,
-            "lq_queue_length": 9.09
+            "lambda_arrivals_per_hour": 0.0292,
+            "mu_service_per_hour": 2.0,
+            "rho_saturation_prob": 0.0146,
+            "saturado": false,
+            "w_expected_wait_hours": 0.5074,
+            "lq_queue_length": 0.0002,
+            "contexto": {
+                "ventana_dias": 30,
+                "mu_es_parametro": true,
+                "lambda_fuente": "quejas (rating 1-2) en la ventana",
+                "ventana_inicio": "2026-05-12T12:29:51+00:00",
+                "ventana_fin": "2026-06-11T12:29:51+00:00",
+                "quejas_en_ventana": 21,
+                "proporcion_quejas_respondidas": 0.0
+            }
         }
     },
     "BancoSol": {
@@ -184,20 +322,48 @@
                 }
             },
             "stationary_probabilities": {
+                "Satisfecho": 0.394366,
+                "Neutro": 0.323944,
+                "Queja": 0.28169
+            },
+            "current_distribution": {
                 "Satisfecho": 0.3220983274201723,
                 "Neutro": 0.11403953370501774,
                 "Queja": 0.56386213887481
+            },
+            "metodo": {
+                "usuarios_con_mas_de_una_resena": 68,
+                "transiciones": 71,
+                "hashes_excluidos": 1,
+                "resenas_excluidas": 96,
+                "transiciones_por_estado": {
+                    "Satisfecho": 27,
+                    "Neutro": 13,
+                    "Queja": 31
+                },
+                "fuente": "escenario",
+                "motivo": "alguna fila tiene menos de 30 transiciones"
             }
         },
         "queuing_theory": {
-            "lambda_arrivals_per_hour": 5.48,
-            "mu_service_per_hour": 6.03,
-            "rho_saturation_prob": 0.91,
-            "w_expected_wait_hours": 1.82,
-            "lq_queue_length": 9.09
+            "lambda_arrivals_per_hour": 0.0819,
+            "mu_service_per_hour": 2.0,
+            "rho_saturation_prob": 0.041,
+            "saturado": false,
+            "w_expected_wait_hours": 0.5214,
+            "lq_queue_length": 0.0018,
+            "contexto": {
+                "ventana_dias": 30,
+                "mu_es_parametro": true,
+                "lambda_fuente": "quejas (rating 1-2) en la ventana",
+                "ventana_inicio": "2026-05-13T00:50:49+00:00",
+                "ventana_fin": "2026-06-12T00:50:49+00:00",
+                "quejas_en_ventana": 59,
+                "proporcion_quejas_respondidas": 0.0
+            }
         }
     },
-    "Banco_Uni\u00f3n": {
+    "Banco_Unión": {
         "markov_chains": {
             "transition_matrix": {
                 "Satisfecho": {
@@ -217,17 +383,45 @@
                 }
             },
             "stationary_probabilities": {
+                "Satisfecho": 0.394366,
+                "Neutro": 0.323944,
+                "Queja": 0.28169
+            },
+            "current_distribution": {
                 "Satisfecho": 0.32241235392320533,
                 "Neutro": 0.10809682804674457,
                 "Queja": 0.5694908180300501
+            },
+            "metodo": {
+                "usuarios_con_mas_de_una_resena": 188,
+                "transiciones": 198,
+                "hashes_excluidos": 1,
+                "resenas_excluidas": 898,
+                "transiciones_por_estado": {
+                    "Satisfecho": 61,
+                    "Neutro": 21,
+                    "Queja": 116
+                },
+                "fuente": "escenario",
+                "motivo": "alguna fila tiene menos de 30 transiciones"
             }
         },
         "queuing_theory": {
-            "lambda_arrivals_per_hour": 19.97,
-            "mu_service_per_hour": 21.96,
-            "rho_saturation_prob": 0.91,
-            "w_expected_wait_hours": 0.5,
-            "lq_queue_length": 9.09
+            "lambda_arrivals_per_hour": 0.0944,
+            "mu_service_per_hour": 2.0,
+            "rho_saturation_prob": 0.0472,
+            "saturado": false,
+            "w_expected_wait_hours": 0.5248,
+            "lq_queue_length": 0.0023,
+            "contexto": {
+                "ventana_dias": 30,
+                "mu_es_parametro": true,
+                "lambda_fuente": "quejas (rating 1-2) en la ventana",
+                "ventana_inicio": "2026-05-12T20:12:07+00:00",
+                "ventana_fin": "2026-06-11T20:12:07+00:00",
+                "quejas_en_ventana": 68,
+                "proporcion_quejas_respondidas": 0.0294
+            }
         }
     },
     "Banco_BISA": {
@@ -250,17 +444,45 @@
                 }
             },
             "stationary_probabilities": {
+                "Satisfecho": 0.394366,
+                "Neutro": 0.323944,
+                "Queja": 0.28169
+            },
+            "current_distribution": {
                 "Satisfecho": 0.3161993769470405,
                 "Neutro": 0.11370716510903427,
                 "Queja": 0.5700934579439252
+            },
+            "metodo": {
+                "usuarios_con_mas_de_una_resena": 22,
+                "transiciones": 27,
+                "hashes_excluidos": 0,
+                "resenas_excluidas": 0,
+                "transiciones_por_estado": {
+                    "Satisfecho": 8,
+                    "Neutro": 2,
+                    "Queja": 17
+                },
+                "fuente": "escenario",
+                "motivo": "alguna fila tiene menos de 30 transiciones"
             }
         },
         "queuing_theory": {
-            "lambda_arrivals_per_hour": 4.46,
-            "mu_service_per_hour": 4.9,
-            "rho_saturation_prob": 0.91,
-            "w_expected_wait_hours": 2.24,
-            "lq_queue_length": 9.09
+            "lambda_arrivals_per_hour": 0.0181,
+            "mu_service_per_hour": 2.0,
+            "rho_saturation_prob": 0.009,
+            "saturado": false,
+            "w_expected_wait_hours": 0.5046,
+            "lq_queue_length": 0.0001,
+            "contexto": {
+                "ventana_dias": 30,
+                "mu_es_parametro": true,
+                "lambda_fuente": "quejas (rating 1-2) en la ventana",
+                "ventana_inicio": "2026-05-12T10:45:05+00:00",
+                "ventana_fin": "2026-06-11T10:45:05+00:00",
+                "quejas_en_ventana": 13,
+                "proporcion_quejas_respondidas": 0.0
+            }
         }
     },
     "Banco_Mercantil_Santa_Cruz_BMSC": {
@@ -283,17 +505,45 @@
                 }
             },
             "stationary_probabilities": {
+                "Satisfecho": 0.394366,
+                "Neutro": 0.323944,
+                "Queja": 0.28169
+            },
+            "current_distribution": {
                 "Satisfecho": 0.22147083685545224,
                 "Neutro": 0.11524373062834602,
                 "Queja": 0.6632854325162018
+            },
+            "metodo": {
+                "usuarios_con_mas_de_una_resena": 14,
+                "transiciones": 14,
+                "hashes_excluidos": 1,
+                "resenas_excluidas": 714,
+                "transiciones_por_estado": {
+                    "Satisfecho": 1,
+                    "Neutro": 6,
+                    "Queja": 7
+                },
+                "fuente": "escenario",
+                "motivo": "alguna fila tiene menos de 30 transiciones"
             }
         },
         "queuing_theory": {
-            "lambda_arrivals_per_hour": 4.93,
-            "mu_service_per_hour": 5.42,
-            "rho_saturation_prob": 0.91,
-            "w_expected_wait_hours": 2.03,
-            "lq_queue_length": 9.09
+            "lambda_arrivals_per_hour": 0.0097,
+            "mu_service_per_hour": 2.0,
+            "rho_saturation_prob": 0.0049,
+            "saturado": false,
+            "w_expected_wait_hours": 0.5024,
+            "lq_queue_length": 0.0,
+            "contexto": {
+                "ventana_dias": 30,
+                "mu_es_parametro": true,
+                "lambda_fuente": "quejas (rating 1-2) en la ventana",
+                "ventana_inicio": "2026-05-08T19:00:56+00:00",
+                "ventana_fin": "2026-06-07T19:00:56+00:00",
+                "quejas_en_ventana": 7,
+                "proporcion_quejas_respondidas": 0.8571
+            }
         }
     }
 }

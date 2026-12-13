@@ -9,9 +9,10 @@ class IStochasticModel(ABC):
     """
 
     @abstractmethod
-    def calculate(self, df: pd.DataFrame) -> dict:
+    def calculate(self, df: pd.DataFrame, reviews: pd.DataFrame | None = None) -> dict:
         """
-        Calculates stochastic probabilities based on the given dataframe.
+        Calculates stochastic probabilities based on the aggregated dataframe (Aggr_NPS) and,
+        when available, the individual reviews (Fact_Reviews + bank_name).
         Must return a dictionary with the specific metrics.
         """
         pass
