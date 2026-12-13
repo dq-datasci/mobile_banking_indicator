@@ -1,7 +1,6 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
-from pyspark.sql import SparkSession
 import os
 import sys
 
@@ -111,8 +110,22 @@ st.markdown(
 
 
 # --- DATA LOADING (CACHED) ---
+# Modo demo (Streamlit Community Cloud): sin la capa Gold local, el dashboard lee los
+# agregados públicos de demo/data (solo conteos por banco: sin texto de reseñas ni usuarios).
+DEMO_DIR = "demo/data"
+DEMO_MODE = not os.path.exists("data/gold/Aggr_NPS")
+
+
+def results_path(name):
+    """Resultado de modelos: el local en docs/MODELS_RESULTS o, en modo demo, su copia pública."""
+    local = os.path.join("docs/MODELS_RESULTS", name)
+    return local if os.path.exists(local) else os.path.join(DEMO_DIR, name)
+
+
 @st.cache_resource
 def get_spark():
+    from pyspark.sql import SparkSession
+
     return (
         SparkSession.builder.appName("OmniVoC-Dashboard")
         .config("spark.jars.packages", "io.delta:delta-spark_2.12:3.1.0")
@@ -128,12 +141,13 @@ def get_spark():
 
 @st.cache_data
 def get_nps_data():
-    spark = get_spark()
-    if os.path.exists("data/gold/Aggr_NPS"):
-        df = spark.read.format("delta").load("data/gold/Aggr_NPS").toPandas()
-        return df
-    else:
-        return pd.DataFrame()
+    if not DEMO_MODE:
+        spark = get_spark()
+        return spark.read.format("delta").load("data/gold/Aggr_NPS").toPandas()
+    demo_csv = os.path.join(DEMO_DIR, "aggr_nps.csv")
+    if os.path.exists(demo_csv):
+        return pd.read_csv(demo_csv)
+    return pd.DataFrame()
 
 
 # --- HEADER ---
@@ -142,6 +156,11 @@ st.markdown("*Real-time Mobile Banking Intelligence & Retargeting*")
 st.markdown("---")
 
 df_nps = get_nps_data()
+if DEMO_MODE:
+    st.info(
+        "Demo pública: 59 795 reseñas de Google Play de 8 bancos bolivianos, agregadas por banco. "
+        "El texto de las reseñas no se publica; el pipeline completo (Spark + Delta Lake) está en el repositorio."
+    )
 
 if df_nps.empty:
     st.error(
@@ -313,7 +332,7 @@ with tab2:
 
     st.markdown("Resultados del **Entrenamiento AutoML PyCaret**:")
     try:
-        metrics_df = pd.read_csv("docs/MODELS_RESULTS/pycaret_metrics.csv")
+        metrics_df = pd.read_csv(results_path("pycaret_metrics.csv"))
         st.dataframe(
             metrics_df.style.highlight_max(axis=0, subset=["Accuracy", "AUC", "F1"]),
             use_container_width=True,
@@ -367,6 +386,11 @@ with tab2:
                 st.success(
                     f"✅ **Riesgo Bajo.** El usuario probablemente se quedará. (Confianza: {score * 100:.1f}%)"
                 )
+    elif DEMO_MODE:
+        st.info(
+            "El simulador usa el modelo entrenado (best_churn_model.pkl), que no se publica: "
+            "córrelo en local con `python main.py run-all`."
+        )
     else:
         st.info(
             "⏳ El modelo predictivo se está entrenando y guardando. Esto puede tardar ~5 minutos. Cuando termine, actualiza la página para usar el simulador."
@@ -395,54 +419,66 @@ with tab3:
 
         return OmniVocMultiAgent()
 
-    agent = get_agent()
-
-    # Initialize chat history
-    if "messages" not in st.session_state:
-        st.session_state.messages = []
-
-    # Display chat history
-    for message in st.session_state.messages:
-        with st.chat_message(message["role"]):
-            st.markdown(message["content"])
-
-    # React to user input
-    if prompt := st.chat_input("Escribe tu queja (ej: Me robaron mi dinero...)"):
-        # Display user message
-        st.chat_message("user").markdown(prompt)
-        st.session_state.messages.append({"role": "user", "content": prompt})
-
-        # Process with LangGraph
-        with st.spinner("Analizando urgencia y ruteando..."):
-            result = agent.process_issue(prompt)
-            urgency = result.get("urgency")
-            dept = result.get("department")
-            response = result.get("response")
-
-        # Display agent response
-        with st.chat_message("assistant"):
-            st.markdown(
-                f"**Análisis LangGraph:**\n- *Urgencia:* {urgency}\n- *Ruteo:* {dept}"
-            )
-            st.markdown(response)
-
-        st.session_state.messages.append(
-            {
-                "role": "assistant",
-                "content": f"**Ruteo:** {dept} ({urgency})\n\n{response}",
-            }
+    if DEMO_MODE:
+        st.info(
+            "El agente necesita LangGraph y un modelo de lenguaje, así que no corre en la demo pública. "
+            "Para probarlo, ejecuta el dashboard en local (ver README)."
         )
+    else:
+        agent = get_agent()
+
+        # Initialize chat history
+        if "messages" not in st.session_state:
+            st.session_state.messages = []
+
+        # Display chat history
+        for message in st.session_state.messages:
+            with st.chat_message(message["role"]):
+                st.markdown(message["content"])
+
+        # React to user input
+        if prompt := st.chat_input("Escribe tu queja (ej: Me robaron mi dinero...)"):
+            # Display user message
+            st.chat_message("user").markdown(prompt)
+            st.session_state.messages.append({"role": "user", "content": prompt})
+
+            # Process with LangGraph
+            with st.spinner("Analizando urgencia y ruteando..."):
+                result = agent.process_issue(prompt)
+                urgency = result.get("urgency")
+                dept = result.get("department")
+                response = result.get("response")
+
+            # Display agent response
+            with st.chat_message("assistant"):
+                st.markdown(
+                    f"**Análisis LangGraph:**\n- *Urgencia:* {urgency}\n- *Ruteo:* {dept}"
+                )
+                st.markdown(response)
+
+            st.session_state.messages.append(
+                {
+                    "role": "assistant",
+                    "content": f"**Ruteo:** {dept} ({urgency})\n\n{response}",
+                }
+            )
 
 with tab4:
     st.subheader("Modelamiento Estocástico (Nivel Matemático)")
     st.markdown(
         "Basado en Cadenas de Markov de Satisfacción y Teoría de Colas (M/M/1) para Atención al Cliente."
     )
+    st.caption(
+        "Supuestos: la matriz de transición es ilustrativa (no se estima con los datos, que no siguen "
+        "a cada usuario en el tiempo) y la tabla de probabilidades muestra la distribución actual "
+        "promotores/pasivos/detractores. En colas, λ asume que las reseñas llegaron en 30 días y "
+        "μ = 2 respuestas/hora es un supuesto; si λ > μ, μ se ajusta a 1.1·λ."
+    )
 
     try:
         import json
 
-        with open("docs/MODELS_RESULTS/stochastic_results.json", "r") as f:
+        with open(results_path("stochastic_results.json"), "r") as f:
             stoch_data_all = json.load(f)
 
         stoch_data = stoch_data_all.get(banco_seleccionado, {})
@@ -469,7 +505,9 @@ with tab4:
                 st.plotly_chart(fig_hm, use_container_width=True)
 
             if "stationary_probabilities" in markov_data:
-                st.markdown("Probabilidad Estacionaria (Riesgo a Largo Plazo):")
+                st.markdown(
+                    "Distribución actual de estados (promotor / pasivo / detractor):"
+                )
                 stat_df = pd.DataFrame([markov_data["stationary_probabilities"]])
                 st.dataframe(stat_df.style.format("{:.2%}"), use_container_width=True)
 

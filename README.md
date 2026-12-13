@@ -64,7 +64,7 @@ Pydantic), antes de llegar al lakehouse.
 ## Stack
 
 Python 3.10 · PySpark 3.5 + Delta Lake · DuckDB · ydata-profiling · statsmodels · scikit-learn ·
-PyCaret · MLflow · LangGraph · Streamlit · Quarto · `google-play-scraper` · `app-store-scraper`
+PyCaret · MLflow · LangGraph · Streamlit · Quarto · `google-play-scraper`
 
 **Calidad:** CI en GitHub Actions con pre-commit (ruff), pytest, bandit, pip-audit y gitleaks ·
 GitFlow con PRs · ADRs y estándares de ingeniería en [`docs/`](docs/).
@@ -77,6 +77,29 @@ micromamba activate omnivoc_env
 
 python main.py run-all         # Silver → Gold → NPS/Logit → Markov/Colas → AutoML
 python main.py run-dashboard   # dashboard en http://localhost:8501
+```
+
+## Demo pública (Streamlit Community Cloud)
+
+`demo/streamlit_app.py` corre el mismo dashboard en **modo demo**:
+
+- Lee agregados por banco de `demo/data/`, sin el texto de las reseñas ni identificadores de usuario.
+- No necesita Spark.
+- Instala solo `demo/requirements.txt`.
+- Las pestañas que necesitan el modelo entrenado o un LLM explican cómo correrlas en local.
+- La pestaña estocástica muestra sus supuestos: la matriz de Markov es ilustrativa y μ es supuesto.
+
+Para publicarla:
+
+1. Entra a <https://share.streamlit.io> con la cuenta de GitHub y autoriza el repositorio.
+2. *Create app* → repositorio `dq-datasci/mobile_banking_indicator`, rama `develop`.
+3. *Main file path*: `demo/streamlit_app.py` → *Deploy*.
+
+Para probarla en local sin la capa Gold:
+
+```bash
+uv venv && uv pip install -r demo/requirements.txt
+.venv/bin/streamlit run demo/streamlit_app.py
 ```
 
 ## Estado

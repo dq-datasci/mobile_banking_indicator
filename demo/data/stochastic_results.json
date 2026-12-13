@@ -1,0 +1,299 @@
+{
+    "Todos los Bancos": {
+        "markov_chains": {
+            "transition_matrix": {
+                "Satisfecho": {
+                    "Satisfecho": 0.8,
+                    "Neutro": 0.15,
+                    "Queja": 0.05
+                },
+                "Neutro": {
+                    "Satisfecho": 0.2,
+                    "Neutro": 0.6,
+                    "Queja": 0.2
+                },
+                "Queja": {
+                    "Satisfecho": 0.05,
+                    "Neutro": 0.25,
+                    "Queja": 0.7
+                }
+            },
+            "stationary_probabilities": {
+                "Satisfecho": 0.432661593778744,
+                "Neutro": 0.1172840538506564,
+                "Queja": 0.45005435237059954
+            }
+        },
+        "queuing_theory": {
+            "lambda_arrivals_per_hour": 83.05,
+            "mu_service_per_hour": 91.35,
+            "rho_saturation_prob": 0.91,
+            "w_expected_wait_hours": 0.12,
+            "lq_queue_length": 9.09
+        }
+    },
+    "Banco_Econ\u00f3mico": {
+        "markov_chains": {
+            "transition_matrix": {
+                "Satisfecho": {
+                    "Satisfecho": 0.8,
+                    "Neutro": 0.15,
+                    "Queja": 0.05
+                },
+                "Neutro": {
+                    "Satisfecho": 0.2,
+                    "Neutro": 0.6,
+                    "Queja": 0.2
+                },
+                "Queja": {
+                    "Satisfecho": 0.05,
+                    "Neutro": 0.25,
+                    "Queja": 0.7
+                }
+            },
+            "stationary_probabilities": {
+                "Satisfecho": 0.7295522388059702,
+                "Neutro": 0.09731343283582089,
+                "Queja": 0.17313432835820897
+            }
+        },
+        "queuing_theory": {
+            "lambda_arrivals_per_hour": 2.33,
+            "mu_service_per_hour": 2.56,
+            "rho_saturation_prob": 0.91,
+            "w_expected_wait_hours": 4.3,
+            "lq_queue_length": 9.09
+        }
+    },
+    "Banco_Ganadero": {
+        "markov_chains": {
+            "transition_matrix": {
+                "Satisfecho": {
+                    "Satisfecho": 0.8,
+                    "Neutro": 0.15,
+                    "Queja": 0.05
+                },
+                "Neutro": {
+                    "Satisfecho": 0.2,
+                    "Neutro": 0.6,
+                    "Queja": 0.2
+                },
+                "Queja": {
+                    "Satisfecho": 0.05,
+                    "Neutro": 0.25,
+                    "Queja": 0.7
+                }
+            },
+            "stationary_probabilities": {
+                "Satisfecho": 0.6629814965669731,
+                "Neutro": 0.08600023274758524,
+                "Queja": 0.25101827068544164
+            }
+        },
+        "queuing_theory": {
+            "lambda_arrivals_per_hour": 11.93,
+            "mu_service_per_hour": 13.13,
+            "rho_saturation_prob": 0.91,
+            "w_expected_wait_hours": 0.84,
+            "lq_queue_length": 9.09
+        }
+    },
+    "Banco_de_Cr\u00e9dito_BCP": {
+        "markov_chains": {
+            "transition_matrix": {
+                "Satisfecho": {
+                    "Satisfecho": 0.8,
+                    "Neutro": 0.15,
+                    "Queja": 0.05
+                },
+                "Neutro": {
+                    "Satisfecho": 0.2,
+                    "Neutro": 0.6,
+                    "Queja": 0.2
+                },
+                "Queja": {
+                    "Satisfecho": 0.05,
+                    "Neutro": 0.25,
+                    "Queja": 0.7
+                }
+            },
+            "stationary_probabilities": {
+                "Satisfecho": 0.473171849052282,
+                "Neutro": 0.13668899959915248,
+                "Queja": 0.3901391513485655
+            }
+        },
+        "queuing_theory": {
+            "lambda_arrivals_per_hour": 24.25,
+            "mu_service_per_hour": 26.68,
+            "rho_saturation_prob": 0.91,
+            "w_expected_wait_hours": 0.41,
+            "lq_queue_length": 9.09
+        }
+    },
+    "Banco_Nacional_de_Bolivia_BNB": {
+        "markov_chains": {
+            "transition_matrix": {
+                "Satisfecho": {
+                    "Satisfecho": 0.8,
+                    "Neutro": 0.15,
+                    "Queja": 0.05
+                },
+                "Neutro": {
+                    "Satisfecho": 0.2,
+                    "Neutro": 0.6,
+                    "Queja": 0.2
+                },
+                "Queja": {
+                    "Satisfecho": 0.05,
+                    "Neutro": 0.25,
+                    "Queja": 0.7
+                }
+            },
+            "stationary_probabilities": {
+                "Satisfecho": 0.42703709007589863,
+                "Neutro": 0.13547186023199198,
+                "Queja": 0.4374910496921094
+            }
+        },
+        "queuing_theory": {
+            "lambda_arrivals_per_hour": 9.7,
+            "mu_service_per_hour": 10.67,
+            "rho_saturation_prob": 0.91,
+            "w_expected_wait_hours": 1.03,
+            "lq_queue_length": 9.09
+        }
+    },
+    "BancoSol": {
+        "markov_chains": {
+            "transition_matrix": {
+                "Satisfecho": {
+                    "Satisfecho": 0.8,
+                    "Neutro": 0.15,
+                    "Queja": 0.05
+                },
+                "Neutro": {
+                    "Satisfecho": 0.2,
+                    "Neutro": 0.6,
+                    "Queja": 0.2
+                },
+                "Queja": {
+                    "Satisfecho": 0.05,
+                    "Neutro": 0.25,
+                    "Queja": 0.7
+                }
+            },
+            "stationary_probabilities": {
+                "Satisfecho": 0.3220983274201723,
+                "Neutro": 0.11403953370501774,
+                "Queja": 0.56386213887481
+            }
+        },
+        "queuing_theory": {
+            "lambda_arrivals_per_hour": 5.48,
+            "mu_service_per_hour": 6.03,
+            "rho_saturation_prob": 0.91,
+            "w_expected_wait_hours": 1.82,
+            "lq_queue_length": 9.09
+        }
+    },
+    "Banco_Uni\u00f3n": {
+        "markov_chains": {
+            "transition_matrix": {
+                "Satisfecho": {
+                    "Satisfecho": 0.8,
+                    "Neutro": 0.15,
+                    "Queja": 0.05
+                },
+                "Neutro": {
+                    "Satisfecho": 0.2,
+                    "Neutro": 0.6,
+                    "Queja": 0.2
+                },
+                "Queja": {
+                    "Satisfecho": 0.05,
+                    "Neutro": 0.25,
+                    "Queja": 0.7
+                }
+            },
+            "stationary_probabilities": {
+                "Satisfecho": 0.32241235392320533,
+                "Neutro": 0.10809682804674457,
+                "Queja": 0.5694908180300501
+            }
+        },
+        "queuing_theory": {
+            "lambda_arrivals_per_hour": 19.97,
+            "mu_service_per_hour": 21.96,
+            "rho_saturation_prob": 0.91,
+            "w_expected_wait_hours": 0.5,
+            "lq_queue_length": 9.09
+        }
+    },
+    "Banco_BISA": {
+        "markov_chains": {
+            "transition_matrix": {
+                "Satisfecho": {
+                    "Satisfecho": 0.8,
+                    "Neutro": 0.15,
+                    "Queja": 0.05
+                },
+                "Neutro": {
+                    "Satisfecho": 0.2,
+                    "Neutro": 0.6,
+                    "Queja": 0.2
+                },
+                "Queja": {
+                    "Satisfecho": 0.05,
+                    "Neutro": 0.25,
+                    "Queja": 0.7
+                }
+            },
+            "stationary_probabilities": {
+                "Satisfecho": 0.3161993769470405,
+                "Neutro": 0.11370716510903427,
+                "Queja": 0.5700934579439252
+            }
+        },
+        "queuing_theory": {
+            "lambda_arrivals_per_hour": 4.46,
+            "mu_service_per_hour": 4.9,
+            "rho_saturation_prob": 0.91,
+            "w_expected_wait_hours": 2.24,
+            "lq_queue_length": 9.09
+        }
+    },
+    "Banco_Mercantil_Santa_Cruz_BMSC": {
+        "markov_chains": {
+            "transition_matrix": {
+                "Satisfecho": {
+                    "Satisfecho": 0.8,
+                    "Neutro": 0.15,
+                    "Queja": 0.05
+                },
+                "Neutro": {
+                    "Satisfecho": 0.2,
+                    "Neutro": 0.6,
+                    "Queja": 0.2
+                },
+                "Queja": {
+                    "Satisfecho": 0.05,
+                    "Neutro": 0.25,
+                    "Queja": 0.7
+                }
+            },
+            "stationary_probabilities": {
+                "Satisfecho": 0.22147083685545224,
+                "Neutro": 0.11524373062834602,
+                "Queja": 0.6632854325162018
+            }
+        },
+        "queuing_theory": {
+            "lambda_arrivals_per_hour": 4.93,
+            "mu_service_per_hour": 5.42,
+            "rho_saturation_prob": 0.91,
+            "w_expected_wait_hours": 2.03,
+            "lq_queue_length": 9.09
+        }
+    }
+}
