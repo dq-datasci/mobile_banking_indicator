@@ -469,10 +469,11 @@ with tab4:
         "Basado en Cadenas de Markov de Satisfacción y Teoría de Colas (M/M/1) para Atención al Cliente."
     )
     st.caption(
-        "Supuestos: la matriz de transición es ilustrativa (no se estima con los datos, que no siguen "
-        "a cada usuario en el tiempo) y la tabla de probabilidades muestra la distribución actual "
-        "promotores/pasivos/detractores. En colas, λ asume que las reseñas llegaron en 30 días y "
-        "μ = 2 respuestas/hora es un supuesto; si λ > μ, μ se ajusta a 1.1·λ."
+        "Método: la matriz se estima con reseñas consecutivas del mismo usuario (hash anónimo, por "
+        "fecha); se excluye el nombre genérico de Google, que mezcla miles de personas, y dos personas "
+        "con el mismo nombre pueden compartir hash. Si alguna fila tiene menos de 30 transiciones, se "
+        "muestra una matriz de escenario. En colas, λ son las quejas (1-2 estrellas) de los últimos 30 "
+        "días con datos; μ es un supuesto de capacidad (los datos no dicen cuándo respondió el banco)."
     )
 
     try:
@@ -490,7 +491,18 @@ with tab4:
 
         with col_m1:
             st.markdown("### 🎲 Cadenas de Markov")
-            st.markdown("Probabilidades de Transición de Estados de Satisfacción:")
+            metodo = markov_data.get("metodo", {})
+            if metodo.get("fuente") == "estimada":
+                st.markdown(
+                    f"Matriz **estimada** con {metodo['transiciones']:,} transiciones de "
+                    f"{metodo['usuarios_con_mas_de_una_resena']:,} usuarios con más de una reseña."
+                )
+            elif metodo:
+                st.warning(
+                    "Matriz de **escenario** (ilustrativa): "
+                    f"{metodo.get('motivo', 'datos insuficientes')}. "
+                    f"Transiciones por estado: {metodo.get('transiciones_por_estado', {})}."
+                )
             if "transition_matrix" in markov_data:
                 matrix_df = pd.DataFrame(markov_data["transition_matrix"]).T
                 fig_hm = px.imshow(
@@ -505,10 +517,11 @@ with tab4:
                 st.plotly_chart(fig_hm, use_container_width=True)
 
             if "stationary_probabilities" in markov_data:
-                st.markdown(
-                    "Distribución actual de estados (promotor / pasivo / detractor):"
-                )
-                stat_df = pd.DataFrame([markov_data["stationary_probabilities"]])
+                filas = {"Largo plazo (π = πP)": markov_data["stationary_probabilities"]}
+                if "current_distribution" in markov_data:
+                    filas = {"Actual": markov_data["current_distribution"], **filas}
+                st.markdown("Distribución de estados, actual frente a largo plazo:")
+                stat_df = pd.DataFrame(filas).T
                 st.dataframe(stat_df.style.format("{:.2%}"), use_container_width=True)
 
         with col_m2:
@@ -529,12 +542,20 @@ with tab4:
                     delta_color="inverse",
                 )
 
-                if w == float("inf"):
-                    st.metric("Tiempo Estimado de Espera Promedio", "W = Infinito")
+                if w is None or w == float("inf"):
+                    st.metric("Tiempo Estimado de Espera Promedio", "W = sin límite (ρ ≥ 1)")
                 else:
                     st.metric("Tiempo Estimado de Espera Promedio", f"W = {w:.2f} hrs")
+                ctx = queuing_data.get("contexto", {})
+                if "quejas_en_ventana" in ctx:
+                    resp = ctx.get("proporcion_quejas_respondidas")
+                    st.caption(
+                        f"{ctx['quejas_en_ventana']} quejas entre {ctx['ventana_inicio'][:10]} y "
+                        f"{ctx['ventana_fin'][:10]}"
+                        + (f"; el banco respondió el {resp:.0%}." if resp is not None else ".")
+                    )
 
-                if rho >= 0.95:
+                if queuing_data.get("saturado") or rho >= 0.95:
                     st.error(
                         "🚨 ALERTA: Sistema SATURADO. El tiempo de espera de los clientes quejosos crecerá infinitamente sin intervención."
                     )
