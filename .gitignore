@@ -44,3 +44,9 @@ Thumbs.db
 
 # Datos Lakehouse (ISO 27001 / Buenas Prácticas)
 data/
+
+# MLflow local (ADR 019) y modelos entrenados, no se versionan
+mlflow.db
+mlruns/
+mlartifacts/
+docs/MODELS_RESULTS/best_churn_model.*

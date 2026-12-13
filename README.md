@@ -64,7 +64,7 @@ Pydantic), antes de llegar al lakehouse.
 
 ## Stack
 
-Python 3.10 · PySpark 3.5 + Delta Lake · DuckDB · ydata-profiling · statsmodels · scikit-learn ·
+Python 3.11 · PySpark 3.5 + Delta Lake · DuckDB · ydata-profiling · statsmodels · scikit-learn ·
 MLflow · LangGraph · Streamlit · Quarto · `google-play-scraper`
 
 **Calidad:** CI en GitHub Actions con pre-commit (ruff), pytest, bandit, pip-audit y gitleaks ·
@@ -79,6 +79,10 @@ micromamba activate omnivoc_env
 python main.py run-all         # Silver → Gold → NPS/Logit → Markov/Colas → AutoML
 python main.py run-dashboard   # dashboard en http://localhost:8501
 ```
+
+Si ya tenías el entorno anterior (Python 3.10), recréalo: `micromamba env remove -n omnivoc_env` y
+vuelve a crearlo. Los experimentos de MLflow quedan en `mlflow.db`; puedes verlos con
+`mlflow ui --backend-store-uri sqlite:///mlflow.db`.
 
 ## Demo pública (Streamlit Community Cloud)
 
