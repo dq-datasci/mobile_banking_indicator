@@ -19,10 +19,15 @@ class QueuingModel(IStochasticModel):
         self.ventana_dias = ventana_dias
 
     def calculate(self, df: pd.DataFrame, reviews: pd.DataFrame | None = None) -> dict:
-        self.logger.info("QueuingModel", "Calculating Queuing Theory metrics (M/M/1)...")
+        self.logger.info(
+            "QueuingModel", "Calculating Queuing Theory metrics (M/M/1)..."
+        )
         try:
             horas = self.ventana_dias * 24.0
-            contexto: dict = {"ventana_dias": self.ventana_dias, "mu_es_parametro": True}
+            contexto: dict = {
+                "ventana_dias": self.ventana_dias,
+                "mu_es_parametro": True,
+            }
             if reviews is not None and len(reviews):
                 fechas = pd.to_datetime(reviews.review_date, utc=True)
                 fin = fechas.max()
@@ -46,7 +51,9 @@ class QueuingModel(IStochasticModel):
             else:
                 total = df["detractors"].sum() if "detractors" in df.columns else 0
                 lambda_rate = total / horas
-                contexto["lambda_fuente"] = "supuesto: todos los detractores en la ventana (sin fechas)"
+                contexto["lambda_fuente"] = (
+                    "supuesto: todos los detractores en la ventana (sin fechas)"
+                )
 
             mu_rate = self.mu
             rho = lambda_rate / mu_rate if mu_rate > 0 else float("inf")
@@ -56,7 +63,9 @@ class QueuingModel(IStochasticModel):
                 "mu_service_per_hour": round(mu_rate, 4),
                 "rho_saturation_prob": round(rho, 4),
                 "saturado": not estable,
-                "w_expected_wait_hours": round(1 / (mu_rate - lambda_rate), 4) if estable else None,
+                "w_expected_wait_hours": round(1 / (mu_rate - lambda_rate), 4)
+                if estable
+                else None,
                 "lq_queue_length": round(rho**2 / (1 - rho), 4) if estable else None,
                 "contexto": contexto,
             }

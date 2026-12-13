@@ -517,7 +517,9 @@ with tab4:
                 st.plotly_chart(fig_hm, use_container_width=True)
 
             if "stationary_probabilities" in markov_data:
-                filas = {"Largo plazo (π = πP)": markov_data["stationary_probabilities"]}
+                filas = {
+                    "Largo plazo (π = πP)": markov_data["stationary_probabilities"]
+                }
                 if "current_distribution" in markov_data:
                     filas = {"Actual": markov_data["current_distribution"], **filas}
                 st.markdown("Distribución de estados, actual frente a largo plazo:")
@@ -543,7 +545,9 @@ with tab4:
                 )
 
                 if w is None or w == float("inf"):
-                    st.metric("Tiempo Estimado de Espera Promedio", "W = sin límite (ρ ≥ 1)")
+                    st.metric(
+                        "Tiempo Estimado de Espera Promedio", "W = sin límite (ρ ≥ 1)"
+                    )
                 else:
                     st.metric("Tiempo Estimado de Espera Promedio", f"W = {w:.2f} hrs")
                 ctx = queuing_data.get("contexto", {})
@@ -552,8 +556,18 @@ with tab4:
                     st.caption(
                         f"{ctx['quejas_en_ventana']} quejas entre {ctx['ventana_inicio'][:10]} y "
                         f"{ctx['ventana_fin'][:10]}"
-                        + (f"; el banco respondió el {resp:.0%}." if resp is not None else ".")
+                        + (
+                            f"; el banco respondió el {resp:.0%}."
+                            if resp is not None
+                            else "."
+                        )
                     )
+                    if resp is not None and resp < 0.5:
+                        st.info(
+                            f"La cola sale estable con μ supuesto, pero solo el {resp:.0%} de las "
+                            "quejas recibió respuesta: el cuello de botella real es la cobertura, "
+                            "no la velocidad."
+                        )
 
                 if queuing_data.get("saturado") or rho >= 0.95:
                     st.error(

@@ -50,7 +50,10 @@ class MarkovModel(IStochasticModel):
         self.max_resenas_por_usuario = max_resenas_por_usuario
 
     def _distribucion_actual(self, df: pd.DataFrame) -> dict:
-        totales = [df[c].sum() if c in df.columns else 0 for c in ("promoters", "passives", "detractors")]
+        totales = [
+            df[c].sum() if c in df.columns else 0
+            for c in ("promoters", "passives", "detractors")
+        ]
         total = sum(totales)
         if total == 0:
             return {}
@@ -65,9 +68,13 @@ class MarkovModel(IStochasticModel):
         r = r[r.estado != ""].sort_values(["user_hash", "review_date", "review_id"])
         r["siguiente"] = r.groupby("user_hash").estado.shift(-1)
         pares = r.dropna(subset=["siguiente"])
-        tabla = pd.crosstab(pares.estado, pares.siguiente).reindex(index=ESTADOS, columns=ESTADOS, fill_value=0)
+        tabla = pd.crosstab(pares.estado, pares.siguiente).reindex(
+            index=ESTADOS, columns=ESTADOS, fill_value=0
+        )
         info = {
-            "usuarios_con_mas_de_una_resena": int(r.user_hash.duplicated(keep=False).groupby(r.user_hash).any().sum()),
+            "usuarios_con_mas_de_una_resena": int(
+                r.user_hash.duplicated(keep=False).groupby(r.user_hash).any().sum()
+            ),
             "transiciones": int(len(pares)),
             "hashes_excluidos": int(len(excluidos)),
             "resenas_excluidas": int(excluidos.sum()),
@@ -80,18 +87,29 @@ class MarkovModel(IStochasticModel):
             actual = self._distribucion_actual(df)
             if not actual:
                 return {}
-            matriz, metodo = MATRIZ_ESCENARIO, {"fuente": "escenario", "motivo": "sin reseñas individuales"}
+            matriz, metodo = (
+                MATRIZ_ESCENARIO,
+                {"fuente": "escenario", "motivo": "sin reseñas individuales"},
+            )
             if reviews is not None and len(reviews):
                 tabla, info = self._transiciones(reviews)
                 por_fila = tabla.sum(axis=1)
-                metodo = {**info, "transiciones_por_estado": {e: int(por_fila[e]) for e in ESTADOS}}
+                metodo = {
+                    **info,
+                    "transiciones_por_estado": {e: int(por_fila[e]) for e in ESTADOS},
+                }
                 if (por_fila >= self.min_transiciones).all():
                     prob = tabla.div(por_fila, axis=0)
-                    matriz = {i: {j: float(round(prob.loc[i, j], 4)) for j in ESTADOS} for i in ESTADOS}
+                    matriz = {
+                        i: {j: float(round(prob.loc[i, j], 4)) for j in ESTADOS}
+                        for i in ESTADOS
+                    }
                     metodo["fuente"] = "estimada"
                 else:
                     metodo["fuente"] = "escenario"
-                    metodo["motivo"] = f"alguna fila tiene menos de {self.min_transiciones} transiciones"
+                    metodo["motivo"] = (
+                        f"alguna fila tiene menos de {self.min_transiciones} transiciones"
+                    )
             return {
                 "transition_matrix": matriz,
                 "stationary_probabilities": vector_estacionario(matriz),
