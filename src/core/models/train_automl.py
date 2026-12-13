@@ -1,12 +1,14 @@
+import json
 import os
 from pathlib import Path
+
+import joblib
 from src.use_cases.automl_facade import AutoMLFacade
 from pyspark.sql import SparkSession
-from pycaret.classification import save_model
 
 
 def main():
-    print("Iniciando Entrenamiento AutoML con PyCaret...")
+    print("Iniciando entrenamiento AutoML (scikit-learn + MLflow)...")
 
     spark = (
         SparkSession.builder.appName("OmniVoC-AutoML")
@@ -43,7 +45,7 @@ def main():
     df_model = df_model.sample(min(len(df_model), 2000), random_state=42)
 
     automl = AutoMLFacade()
-    print("Ejecutando PyCaret...")
+    print("Comparando modelos con validación cruzada...")
     best_model, metrics = automl.train_and_compare_baselines(
         data=df_model, target="is_churn_risk"
     )
@@ -51,8 +53,12 @@ def main():
     results_dir = Path("docs/MODELS_RESULTS")
     results_dir.mkdir(parents=True, exist_ok=True)
 
-    metrics.to_csv(results_dir / "pycaret_metrics.csv", index=False)
-    save_model(best_model, str(results_dir / "best_churn_model"))
+    metrics.to_csv(results_dir / "automl_metrics.csv", index=False)
+    (results_dir / "automl_holdout.json").write_text(
+        json.dumps(automl.holdout, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    joblib.dump(best_model, results_dir / "best_churn_model.joblib")
     print("Métricas de AutoML y modelo guardados exitosamente en docs/MODELS_RESULTS")
 
 

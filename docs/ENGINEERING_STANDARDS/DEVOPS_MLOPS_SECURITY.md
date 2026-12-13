@@ -13,8 +13,8 @@ Dado nuestro enfoque Enterprise y B2B, este documento rige las operaciones de in
 *   **CI/CD (Integración y Despliegue Continuo):** Se usarán GitHub Actions. No se permite el despliegue directo a producción (`main`). Todo código debe pasar por Pruebas Unitarias automáticas en `develop`.
 
 ## 3. MLOps (Operaciones de Machine Learning)
-*   **Trazabilidad con MLflow:** Todos los experimentos, parámetros y métricas de los modelos (PyCaret, Transformers) deben registrarse usando MLflow. Nunca "perderemos" un modelo bueno porque no recordamos qué hiperparámetros usamos.
-*   **AutoML con PyCaret:** Para la selección inicial de algoritmos, usaremos PyCaret para comparar rápidamente múltiples baselines estadísticos antes de hacer tuning profundo.
+*   **Trazabilidad con MLflow:** Todos los experimentos, parámetros y métricas de los modelos (AutoML de scikit-learn, Transformers) deben registrarse usando MLflow. Nunca "perderemos" un modelo bueno porque no recordamos qué hiperparámetros usamos.
+*   **AutoML con scikit-learn:** Para la selección inicial de algoritmos, `AutoMLFacade` compara múltiples baselines con validación cruzada antes de hacer tuning profundo (PyCaret se retiró en el ADR 021).
 
 ## 4. Observabilidad y Resiliencia
 *   **Manejo de Errores (Error Handling):** Todos los scrapers usarán bloques `try/except` rigurosos. Si una red social falla o bloquea nuestra IP, el script no debe romperse; debe atrapar el error, registrar un **Log** estructurado y reintentar con *Backoff Exponencial* (Retrys/Fault Tolerance).

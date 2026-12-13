@@ -100,3 +100,13 @@ Este documento registra todas las decisiones tecnológicas y de diseño importan
 *   **Contexto:** Los libros de texto de Econometría originales (Gujarati y Stock-Watson) estaban almacenados en el repositorio como PDFs que sumaban más de 14MB, ralentizando los clones y el pipeline CI/CD.
 *   **Decisión:** Extraer exclusivamente la base teórica (Logit/Probit y Datos de Panel) requerida para la predicción de Churn y cálculo de NPS a archivos Markdown (`GUJARATI_SUMMARY.md` y `STOCK_WATSON_SUMMARY.md`) y borrar los PDFs.
 *   **Consecuencias:** El repositorio se optimiza masivamente, los principios matemáticos quedan como código versionable fácil de consultar, y se reducen los riesgos de la cadena de suministro (OWASP A08).
+
+## ADR 021: AutoML con scikit-learn en lugar de PyCaret (2026-12-13)
+*   **Contexto:** PyCaret 3.3.2 (última versión, sin mantenimiento activo) fija, a través de sktime y MLflow 2.11, `scikit-learn<1.5`, `pandas<2.2`, `pyarrow<16`, `protobuf<5` y `gunicorn<22`. Eso impedía cerrar cerca de la mitad de las vulnerabilidades del issue #56. En el proyecto solo se usaban `setup`, `compare_models`, `pull`, `save_model`, `load_model` y `predict_model`.
+*   **Decisión:** Reemplazar la fachada `AutoMLFacade` por scikit-learn puro. Compara 10 clasificadores con `predict_proba`, cada uno en un `Pipeline` con `StandardScaler`, usando validación cruzada estratificada de 10 particiones sobre el 70 % de los datos (como PyCaret). Se mantienen las mismas columnas de métricas. El mejor modelo se elige por AUC y se reentrena, y se informa además su desempeño en un holdout del 30 %. Cada candidato se registra como un run de MLflow, y el mejor se guarda con `joblib`.
+*   **Consecuencias:**
+    *   Las métricas son equivalentes: Gradient Boosting con AUC de validación cruzada de 0,783 (PyCaret daba 0,784) y AUC de holdout de 0,769.
+    *   Desaparecen sktime, lightgbm y otras dependencias pesadas.
+    *   Los archivos cambian de nombre: `automl_metrics.csv`, `automl_holdout.json` y `best_churn_model.joblib`.
+    *   El simulador del dashboard usa `predict_proba`.
+    *   El desbloqueo de dependencias se completa en la migración a Python 3.11 (#56, lotes 2–6).

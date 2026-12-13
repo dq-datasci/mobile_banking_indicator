@@ -29,7 +29,7 @@ def run_stochastic():
 
 
 def run_automl():
-    print("Iniciando PyCaret AutoML Baseline...")
+    print("Iniciando AutoML baseline (scikit-learn + MLflow)...")
     subprocess.run(["python", "-m", "src.core.models.train_automl"], check=True)
 
 
@@ -54,7 +54,8 @@ def main():
         "run-models", help="Calcula el modelo Logit de Churn y el NPS"
     )
     subparsers.add_parser(
-        "run-automl", help="Ejecuta el entrenamiento de modelos base con PyCaret MLflow"
+        "run-automl",
+        help="Compara modelos base con scikit-learn y los registra en MLflow",
     )
     subparsers.add_parser(
         "run-dashboard",

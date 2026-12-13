@@ -27,7 +27,8 @@ Sobre **59 795 reseñas** de Play Store de 8 bancos bolivianos (apps de banca y 
 | Brecha de lealtad de **100 puntos** entre bancos | NPS aproximado por estrellas: de +55,6 a −44,2 |
 
 Modelo de riesgo de abandono: logit con 47 836 observaciones, **ROC-AUC 0,79**; comparado con un
-baseline AutoML de PyCaret (Gradient Boosting, AUC 0,78).
+baseline AutoML con scikit-learn y MLflow (10 modelos con validación cruzada; el mejor,
+Gradient Boosting, AUC 0,78).
 
 ![Distribución de calificaciones](docs/EDA_RESULTS/GLOBAL/dist_rating.png)
 
@@ -64,7 +65,7 @@ Pydantic), antes de llegar al lakehouse.
 ## Stack
 
 Python 3.10 · PySpark 3.5 + Delta Lake · DuckDB · ydata-profiling · statsmodels · scikit-learn ·
-PyCaret · MLflow · LangGraph · Streamlit · Quarto · `google-play-scraper`
+MLflow · LangGraph · Streamlit · Quarto · `google-play-scraper`
 
 **Calidad:** CI en GitHub Actions con pre-commit (ruff), pytest, bandit, pip-audit y gitleaks ·
 GitFlow con PRs · ADRs y estándares de ingeniería en [`docs/`](docs/).
