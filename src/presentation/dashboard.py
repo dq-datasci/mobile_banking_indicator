@@ -330,28 +330,30 @@ with tab1:
 with tab2:
     st.subheader("Modelos de Machine Learning: Churn")
 
-    st.markdown("Resultados del **Entrenamiento AutoML PyCaret**:")
+    st.markdown(
+        "Resultados del **AutoML (scikit-learn, validación cruzada de 10 particiones)**:"
+    )
     try:
-        metrics_df = pd.read_csv(results_path("pycaret_metrics.csv"))
+        metrics_df = pd.read_csv(results_path("automl_metrics.csv"))
         st.dataframe(
             metrics_df.style.highlight_max(axis=0, subset=["Accuracy", "AUC", "F1"]),
             use_container_width=True,
         )
     except Exception:
         st.info(
-            "No se encontraron resultados de AutoML PyCaret. Ejecuta `python main.py run-automl`."
+            "No se encontraron resultados de AutoML. Ejecuta `python main.py run-automl`."
         )
 
     st.markdown("---")
-    st.markdown("🔮 **Simulador de Predicción de Churn (PyCaret)**")
+    st.markdown("🔮 **Simulador de Predicción de Churn**")
 
-    if os.path.exists("docs/MODELS_RESULTS/best_churn_model.pkl"):
-        from pycaret.classification import load_model, predict_model
+    if os.path.exists("docs/MODELS_RESULTS/best_churn_model.joblib"):
+        import joblib
 
         # Load the model directly (cache to avoid reloading on every interaction)
         @st.cache_resource
         def get_churn_model():
-            return load_model("docs/MODELS_RESULTS/best_churn_model")
+            return joblib.load("docs/MODELS_RESULTS/best_churn_model.joblib")
 
         model = get_churn_model()
 
@@ -374,9 +376,9 @@ with tab2:
                     "has_bank_reply": [sim_reply],
                 }
             )
-            pred = predict_model(model, data=input_df)
-            churn_risk = pred["prediction_label"].iloc[0]
-            score = pred["prediction_score"].iloc[0]
+            proba = float(model.predict_proba(input_df)[0, 1])
+            churn_risk = int(proba >= 0.5)
+            score = proba if churn_risk == 1 else 1 - proba
 
             if churn_risk == 1:
                 st.error(
@@ -388,7 +390,7 @@ with tab2:
                 )
     elif DEMO_MODE:
         st.info(
-            "El simulador usa el modelo entrenado (best_churn_model.pkl), que no se publica: "
+            "El simulador usa el modelo entrenado (best_churn_model.joblib), que no se publica: "
             "córrelo en local con `python main.py run-all`."
         )
     else:
