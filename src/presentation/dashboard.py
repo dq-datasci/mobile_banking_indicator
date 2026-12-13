@@ -386,6 +386,11 @@ with tab2:
                 st.success(
                     f"✅ **Riesgo Bajo.** El usuario probablemente se quedará. (Confianza: {score * 100:.1f}%)"
                 )
+    elif DEMO_MODE:
+        st.info(
+            "El simulador usa el modelo entrenado (best_churn_model.pkl), que no se publica: "
+            "córrelo en local con `python main.py run-all`."
+        )
     else:
         st.info(
             "⏳ El modelo predictivo se está entrenando y guardando. Esto puede tardar ~5 minutos. Cuando termine, actualiza la página para usar el simulador."
